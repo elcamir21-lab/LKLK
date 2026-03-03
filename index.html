@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I'm Sorry, I Love You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* الخلفية الزهرية */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ff6b6b 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حاوية المحتوى */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 60px; /* تقليل المسافة للهاتف */
+            z-index: 10;
+            position: relative;
+            padding: 30px 0;
+        }
+
+        /* قسم الحب في الأعلى */
+        .love-section {
+            text-align: center;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            animation: float 3s ease-in-out infinite;
+            min-width: 200px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .love-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: white;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .heart-bg {
+            font-size: 1.8rem;
+            margin-left: 8px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* زر الضغط في المنتصف */
+        .click-section {
+            text-align: center;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-width: 140px;
+            border: 2px solid #ff6b6b;
+        }
+
+        .click-section:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .click-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #d6336c;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* الإيموجي المؤشر */
+        .pointer-emoji {
+            font-size: 2rem;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 1.5s infinite;
+            z-index: 11;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-12px); }
+        }
+
+        /* الدب */
+        .bear-emoji {
+            font-size: 2.5rem;
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 1.5s infinite;
+            z-index: 11;
+        }
+
+        /* قسم الاعتذار في الأسفل */
+        .sorry-section {
+            text-align: center;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #666, #999);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(100, 100, 100, 0.4);
+            animation: float 3s ease-in-out infinite reverse;
+            min-width: 200px;
+        }
+
+        .sorry-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: white;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .broken-heart {
+            font-size: 1.8rem;
+            margin-left: 8px;
+            animation: shake 2s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* القلوب المتساقطة */
+        .falling-heart {
+            position: absolute;
+            color: #e03131;
+            font-size: 1.5rem;
+            top: -40px;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* تنسيق الفراشات */
+        .butterfly {
+            position: absolute;
+            font-size: 1.5rem;
+            z-index: 5;
+            animation: fly linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--r));
+                opacity: 0;
+            }
+        }
+
+        /* Media Queries للهواتف */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                gap: 50px;
+            }
+
+            .love-section, .sorry-section {
+                padding: 12px 25px;
+                min-width: 180px;
+            }
+
+            .love-text, .sorry-text {
+                font-size: 1.8rem;
+            }
+
+            .heart-bg, .broken-heart {
+                font-size: 1.6rem;
+            }
+
+            .click-section {
+                padding: 10px 25px;
+                min-width: 130px;
+            }
+
+            .click-text {
+                font-size: 0.9rem;
+            }
+
+            .pointer-emoji {
+                font-size: 1.8rem;
+                top: -40px;
+            }
+
+            .bear-emoji {
+                font-size: 2.2rem;
+                bottom: -40px;
+            }
+
+            .falling-heart {
+                font-size: 1.3rem;
+            }
+
+            .butterfly {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Media Queries للهواتف الصغيرة */
+        @media (max-width: 480px) {
+            .content-wrapper {
+                gap: 40px;
+            }
+
+            .love-section, .sorry-section {
+                padding: 10px 20px;
+                min-width: 160px;
+            }
+
+            .love-text, .sorry-text {
+                font-size: 1.6rem;
+            }
+
+            .heart-bg, .broken-heart {
+                font-size: 1.4rem;
+            }
+
+            .click-section {
+                padding: 8px 20px;
+                min-width: 120px;
+            }
+
+            .click-text {
+                font-size: 0.85rem;
+            }
+
+            .pointer-emoji {
+                font-size: 1.6rem;
+                top: -35px;
+            }
+
+            .bear-emoji {
+                font-size: 2rem;
+                bottom: -35px;
+            }
+
+            .falling-heart {
+                font-size: 1.2rem;
+            }
+
+            .butterfly {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- حاوية المحتوى -->
+    <div class="content-wrapper">
+        <!-- قسم الحب في الأعلى -->
+        <div class="love-section">
+            <h1 class="love-text">I Love You <span class="heart-bg">❤</span></h1>
+        </div>
+
+        <!-- زر الضغط في المنتصف -->
+        <div class="click-section" id="loveContainer" onclick="createHearts()">
+            <div class="pointer-emoji">👇</div>
+            <p class="click-text">Click Here</p>
+            <div class="bear-emoji">🐻</div>
+        </div>
+
+        <!-- قسم الاعتذار في الأسفل -->
+        <div class="sorry-section">
+            <h1 class="sorry-text">I'm Sorry <span class="broken-heart">💔</span></h1>
+        </div>
+    </div>
+
+    <script>
+        // دالة إنشاء الفراشات عند التحميل (15 فراشة للهاتف)
+        window.onload = function() {
+            const butterflyCount = 15;
+            const butterflies = ['🦋', '🦋', '🦋', '🦋', '🦋', '🦋', '🦋', '🦋'];
+
+            for (let i = 0; i < butterflyCount; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.classList.add('butterfly');
+                butterfly.innerHTML = butterflies[Math.floor(Math.random() * butterflies.length)];
+                
+                butterfly.style.left = Math.random() * 100 + 'vw';
+                butterfly.style.top = Math.random() * 100 + 'vh';
+                
+                const tx = (Math.random() - 0.5) * 150 + 'vw';
+                const ty = (Math.random() - 0.5) * 150 + 'vh';
+                const r = (Math.random() - 0.5) * 360 + 'deg';
+                
+                butterfly.style.setProperty('--tx', tx);
+                butterfly.style.setProperty('--ty', ty);
+                butterfly.style.setProperty('--r', r);
+                
+                butterfly.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                butterfly.style.animationDelay = Math.random() * 4 + 's';
+                
+                const scale = 0.7 + Math.random() * 0.5;
+                butterfly.style.transform = `scale(${scale})`;
+                
+                document.body.appendChild(butterfly);
+            }
+        };
+
+        // دالة إنشاء القلوب عند الضغط (20 قلب للهاتف)
+        function createHearts() {
+            const container = document.body;
+            const heartCount = 20;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerHTML = '❤';
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                heart.style.animationDelay = (Math.random() * 2) + 's';
+
+                container.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+    </script>
+
+</body>
+</html>
